@@ -1,4 +1,4 @@
-import { fabrics } from '../data.js'
+import { fabrics } from '../data/data.js'
 
 export default function Marquee() {
   const row = [...fabrics, ...fabrics]

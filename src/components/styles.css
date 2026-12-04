@@ -183,14 +183,14 @@ section { position: relative }
 .cat a { display: block; height: 100%; position: relative; isolation: isolate }
 .cat a::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: radial-gradient(ellipse 60% 18% at 62% 96%, rgba(40, 30, 20, .16), transparent 70%); pointer-events: none }
 .cat img { position: absolute; right: 3%; bottom: 0; height: 90%; width: auto; max-width: 54%; z-index: 0; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 16px 18px rgba(40, 30, 20, .16)); transform-origin: 50% 100%; transition: transform 1.2s var(--ease) }
-.cat.big img { right: 50%; transform: translateX(50%); max-width: 86%; height: 84%; bottom: 0 }
+.cat.big img { right: 50%; transform: translateX(50%); max-width: 86%; height: 70%; bottom: 0 }
 .cat:hover img { transform: translateY(-8px) scale(1.04) }
 .cat.big:hover img { transform: translateX(50%) translateY(-8px) scale(1.03) }
 .cat a::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .45), transparent 40%); opacity: 0; transition: opacity .4s; pointer-events: none }
 .cat:hover a::after { opacity: 1 }
 .cat-ico { position: absolute; top: 18px; left: 18px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 11px; letter-spacing: .08em; display: grid; place-items: center; transition: transform .6s var(--ease) }
 .cat:hover .cat-ico { transform: rotate(-12deg) scale(1.06) }
-.cap { position: absolute; left: 24px; bottom: 22px; max-width: 44%; color: var(--ink); z-index: 3 }
+.cap { position: absolute; left: 24px; bottom: 22px; max-width: min(44%, 260px); color: var(--ink); z-index: 3 }
 .cat.big .cap { max-width: none; top: 74px; bottom: auto }
 .cap small { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink2) }
 .cap h3 { font-size: clamp(24px, 2.2vw, 36px); text-transform: uppercase; letter-spacing: .02em; line-height: .95; margin-top: 6px }
@@ -379,33 +379,66 @@ dd { display: flex; align-items: center; gap: 8px }
 .v3d-foot span { font-size: 15px }
 
 /* responsive */
+/* ---------- small laptops and landscape tablets ---------- */
 @media (max-width: 1080px) {
   .links { position: fixed; inset: 0; z-index: -1; background: var(--bg); flex-direction: column; align-items: center; justify-content: center; gap: 22px; clip-path: circle(0 at calc(100% - 40px) 38px); transition: clip-path .9s var(--ease) }
   .nav.open .links { clip-path: circle(150% at calc(100% - 40px) 38px) }
   .links a { font-family: var(--serif); text-transform: none; letter-spacing: 0; font-size: 40px; height: 1.25em }
   .burger { display: block }
   .tools .pill { display: none }
-  .hero { grid-template-columns: 1fr; padding-top: 100px; gap: 30px; padding-right: 0 }
-  .carousel { height: 60vh; min-height: 0 } .lede { display: none } .hero h1 { margin: 14px 0 10px }
+  .hero { grid-template-columns: minmax(280px, 36%) 1fr }
+  .hero h1 { font-size: clamp(44px, 5.4vw, 80px) }
   .scroll-cue { display: none }
-  .acts-sticky { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr auto; padding-top: 80px }
-  .acts-words { grid-row: 2; height: 1.9em; font-size: clamp(56px, 14vw, 120px) }
-  .word { max-width: none }
-  .acts-figs { grid-column: 1; grid-row: 3; margin: 10px 0 }
-  .acts-copy { grid-row: 4; min-height: 130px }
-  .spot-grid { grid-template-columns: 1fr }
+  /* categories: big card across the top, the rest two by two */
+  .bento { grid-template-columns: 1fr 1fr; grid-template-rows: 440px; grid-auto-rows: 320px; max-height: none }
+  .cat.big { grid-column: span 2; grid-row: auto }
+  .cat.big img { right: 6%; transform: none; max-width: 56%; height: 94% }
+  .cat.big:hover img { transform: translateY(-8px) scale(1.03) }
+  .cat.big .cap { top: auto; bottom: 26px; max-width: 44% }
+  .cat.big .cap h3 { font-size: clamp(36px, 5vw, 56px) }
   .foot-cols { grid-template-columns: 1fr 1fr }
 }
-@media (max-width: 720px) {
+
+/* ---------- portrait tablets ---------- */
+@media (max-width: 900px) {
+  /* hero: copy on top, the stage fills the rest of the screen */
+  .hero { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); align-items: stretch; gap: 6px; padding: 84px 0 0 var(--pad) }
+  .hero-copy { padding-right: var(--pad); align-self: start }
+  .hero h1 { font-size: clamp(40px, 8vw, 64px); margin: 12px 0 14px }
+  .lede, .carousel-name { display: none }
+  .hero-cta { margin: 0 0 8px; gap: 14px }
+  .carousel { height: auto; min-height: 0; --floor: 9% }
+  .cfig { height: calc(80% * var(--h, 1)); bottom: calc(var(--floor) + (1 - var(--h, 1)) * 80%) }
+  /* three acts stacked: word, figures, text */
+  .acts-sticky { grid-template-columns: 1fr; grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 80px var(--pad) 30px }
+  .acts-words { grid-row: 2; height: 1.9em; font-size: clamp(48px, 12vw, 96px) }
+  .word { max-width: none }
+  .acts-figs { grid-column: 1; grid-row: 3; margin: 10px 0 }
+  .acts-copy { grid-row: 4; min-height: 120px }
+  .spot-grid { grid-template-columns: 1fr }
+  .feats { grid-template-columns: 1fr }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 600px) {
   .ico:nth-child(1), .ico:nth-child(2) { display: none }
-  .hero h1 { font-size: 50px }
-  .carousel { height: 56vh; --floor: 14% } .cfig { height: calc(78% * var(--h, 1)); bottom: calc(var(--floor) + (1 - var(--h, 1)) * 78%) } .carousel-name { display: none } .hero { gap: 0; align-content: start } .hero-copy { padding-right: var(--pad) } .hero-cta { margin: 14px 0 0 } .hero .chip { display: none }
-  .bento { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 240px; max-height: none }
-  .cat.big { grid-column: span 2; grid-row: auto; height: 380px }
-  .feats, .jgrid { grid-template-columns: 1fr }
+  .hero h1 { font-size: 40px }
+  .hero .chip { display: none }
+  .hero-cta { gap: 10px }
+  .hero-cta .pill { height: 44px; padding: 0 20px }
+  .counter { gap: 8px }
+  .counter .round { width: 38px; height: 38px }
+  .carousel { --floor: 8% }
+  .cfig { height: calc(84% * var(--h, 1)); bottom: calc(var(--floor) + (1 - var(--h, 1)) * 84%) }
+  .bento { grid-template-columns: 1fr; grid-template-rows: 380px; grid-auto-rows: 300px }
+  .cat.big { grid-column: auto }
+  .cap h3 { font-size: 30px }
+  .cat.big .cap h3 { font-size: 38px }
+  .jgrid { grid-template-columns: 1fr }
   .modal { grid-template-columns: 1fr; overflow-y: auto }
   .mimg { height: 280px }
   .spot-stage { height: 62vh; min-height: 420px } .spot-num { display: none } .sfig.b2 { opacity: 0 } .sfig.b1 { left: 26% } .sfig.main { left: 60% }
+  .spot-card { padding: 24px }
   .head.row .arrows { display: none }
   .foot-cols { grid-template-columns: 1fr }
   .foot-base { flex-direction: column; gap: 6px }

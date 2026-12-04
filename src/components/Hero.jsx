@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { products, money } from '../data.js'
-import { lenis } from '../lenis.js'
+import { products, money } from '../data/data.js'
+import { lenis } from '../lib/lenis.js'
 
 // Full-figure cut-outs only (the close-up photo has no full figure to cut out).
 // `h` evens out photos that are cropped at the knee so heads line up.

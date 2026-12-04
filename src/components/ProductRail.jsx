@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { products, money, off } from '../data.js'
+import { products, money, off } from '../data/data.js'
 
 export default function ProductRail({ onChoose, liked, toggleLike }) {
   const rail = useRef(null)

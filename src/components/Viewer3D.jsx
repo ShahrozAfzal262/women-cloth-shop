@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { money } from '../data.js'
+import { money } from '../data/data.js'
 
 const SWING = 28 // degrees: the figure turns this far either way, so only the front is ever seen
 

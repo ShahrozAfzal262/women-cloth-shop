@@ -1,4 +1,4 @@
-import { categories, byId } from '../data.js'
+import { categories, byId } from '../data/data.js'
 import Tilt from './Tilt.jsx'
 
 export default function Categories() {

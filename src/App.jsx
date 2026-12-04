@@ -1,4 +1,4 @@
-import './lenis.js'
+import './lib/lenis.js'
 import { useCallback, useEffect, useState } from 'react'
 import Intro from './components/Intro.jsx'
 import Navbar from './components/Navbar.jsx'
@@ -13,8 +13,8 @@ import Footer from './components/Footer.jsx'
 import SizeModal from './components/SizeModal.jsx'
 import CartDrawer from './components/CartDrawer.jsx'
 import Viewer3D from './components/Viewer3D.jsx'
-import useReveal from './components/useReveal.js'
-import { lenis } from './lenis.js'
+import useReveal from './hooks/useReveal.js'
+import { lenis } from './lib/lenis.js'
 
 export default function App() {
   const [cart, setCart] = useState([])

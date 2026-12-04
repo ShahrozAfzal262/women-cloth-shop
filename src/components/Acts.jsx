@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { acts, byId, money } from '../data.js'
+import { acts, byId, money } from '../data/data.js'
 
 export default function Acts({ onChoose }) {
   const box = useRef(null)

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { products, money, off } from '../data.js'
+import { products, money, off } from '../data/data.js'
 
 const picks = ['navy-heritage', 'bottle-green', 'gota-neck', 'lilac-bloom', 'ivory-navy', 'blush-chiffon', 'maroon-classic'].map((id) => products.find((x) => x.id === id))
 const P = picks.length

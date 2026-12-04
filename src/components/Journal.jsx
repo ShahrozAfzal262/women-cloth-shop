@@ -1,4 +1,4 @@
-import { journal, byId } from '../data.js'
+import { journal, byId } from '../data/data.js'
 import Tilt from './Tilt.jsx'
 
 export default function Journal() {

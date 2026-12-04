@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { money } from '../data.js'
+import { money } from '../data/data.js'
 
 export default function SizeModal({ product, onClose, onAdd }) {
   const [size, setSize] = useState('')

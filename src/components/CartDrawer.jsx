@@ -1,4 +1,4 @@
-import { money } from '../data.js'
+import { money } from '../data/data.js'
 
 export default function CartDrawer({ open, items, onClose, onRemove }) {
   const total = items.reduce((s, i) => s + i.price, 0)
