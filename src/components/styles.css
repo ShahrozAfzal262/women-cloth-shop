@@ -103,11 +103,11 @@ h2 em, h1 em { color: var(--accent) }
 .hero { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 90px 0 0 var(--pad); display: grid; grid-template-columns: minmax(330px, 32%) 1fr; align-items: center; gap: 0; overflow: hidden; isolation: isolate }
 .hero::before { content: ""; position: absolute; width: 55vw; height: 55vw; right: 0; top: 0; background: radial-gradient(closest-side, rgba(217, 164, 140, .16), transparent); pointer-events: none }
 .hero-copy { position: relative; z-index: 2 }
-.hero h1 { font-size: clamp(52px, 6.6vw, 112px); margin: 24px 0 26px; line-height: .96 }
+.hero h1 { font-size: clamp(44px, 4.7vw, 86px); margin: 22px 0 24px; line-height: 1.04; font-weight: 500; letter-spacing: -.035em }
 .split .line { display: block; overflow: hidden; padding-bottom: .06em }
 .split .line > span { display: block; transform: translateY(110%) rotate(4deg); transform-origin: 0 100% }
 .ready .split .line > span { transform: none; transition: transform 1.3s var(--ease) var(--d) }
-.lede { max-width: 400px; color: var(--ink2); font-size: 17px }
+.lede { max-width: 400px; color: var(--ink2); font-size: 15.5px; line-height: 1.7 }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px }
 .chip { height: 36px; padding: 0 16px; border: 1px solid var(--line); border-radius: 99px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; background: rgba(255, 255, 255, .55); transition: background .3s, color .3s, border-color .3s }
 .chip span { font-size: 10px; background: var(--ink); color: #fff; border-radius: 9px; padding: 0 6px; line-height: 16px }
@@ -387,7 +387,7 @@ dd { display: flex; align-items: center; gap: 8px }
   .burger { display: block }
   .tools .pill { display: none }
   .hero { grid-template-columns: minmax(280px, 36%) 1fr }
-  .hero h1 { font-size: clamp(44px, 5.4vw, 80px) }
+  .hero h1 { font-size: clamp(38px, 4.1vw, 64px) }
   .scroll-cue { display: none }
   /* categories: big card across the top, the rest two by two */
   .bento { grid-template-columns: 1fr 1fr; grid-template-rows: 440px; grid-auto-rows: 320px; max-height: none }
